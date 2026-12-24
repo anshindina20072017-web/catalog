@@ -228,7 +228,7 @@ function saveState(){
 function draw(){
   const g = document.getElementById('grid'), q = document.getElementById('q').value.toLowerCase();
   document.getElementById('tab-all').textContent = `Усі (${items.length})`;
-  const filtered = items.filter(i => (cat==='all'||i.c===cat) && (i.n.toLowerCase().includes(q) || (i.short && i.short.toLowerCase().includes(q))));
+  const filtered = items.filter(i => (cat==='all'||i.c===cat) && (i.n.toLowerCase().includes(q) || (i.short && i.short.toLowerCase().includes(q)))).sort((a,b)=>a.id-b.id);
   if(!filtered.length){
     g.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#5c7a5c;padding:20px;">Товарів у цій категорії поки немає</p>';
     return;
