@@ -270,7 +270,7 @@ function setCat(c,b){
   b.classList.add('active');
   draw();
 }
-function btnHtml(id){const x=cart.find(c=>c.id===id);if(!x)return`<button class="btn btn-add"onclick="add(${id})">Купити</button>`;return`<button class="btn"onclick="chg(${id},-1)">-</button><b>${x.q}</b><button class="btn btn-add"onclick="chg(${id},1)">+</button>`;}
+function btnHtml(id){const x=cart.find(c=>c.id===id);if(!x)return'<button class="btn btn-add" onclick="add(${id})">Купити</button>`;return`<button class="btn" onclick="chg(${id},-1)">-</button><b>${x.q}</b><button class="btn btn-add" onclick="chg(${id},1)">+</button>';}
 function add(id){
   const item = items.find(i=>i.id===id);
   if(!item || !item.ok) return;
