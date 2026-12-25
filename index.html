@@ -251,7 +251,7 @@ function draw(){
         ${i.ok
           ? `<div class="price">${Number(i.p).toFixed(2)} грн</div>
              <div class="btn-row">
-               <button class="btn btn-add" onclick="add(${i.id})">У кошик</button>
+            ${btnHtmL(i.id)}
                <button class="btn btn-info" onclick="openDesc(${i.id})" title="Детальний опис">Опис</button>
              </div>`
           : `<div class="wait-txt">Очікується</div>
@@ -277,7 +277,7 @@ function add(id){
   const x=cart.find(c=>c.id===id);
   if(x)x.q++;
   else cart.push({...item,q:1});
-  drawCart();
+  drawCart();draw()
 }
 
 function chg(id,d){
@@ -285,7 +285,7 @@ function chg(id,d){
   if(i===-1)return;
   cart[i].q+=d;
   if(cart[i].q<=0)cart.splice(i,1);
-  drawCart();
+  drawCart();draw()
 }
 
 function drawCart(){
@@ -572,7 +572,8 @@ function downloadUpdatedHtml(){
   a.href = URL.createObjectURL(blob);
   a.download = 'rodyuche_svitlo_sadu_updated.html';
   a.click();
-}draw();
+}
+  draw();
 drawCart();
 </script>
 </body>
