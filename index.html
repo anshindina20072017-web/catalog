@@ -309,7 +309,8 @@ function send(app){
     s+=sub;
     return `• ${c.n} — ${c.q} шт. (${sub.toFixed(2)} грн)`;
   }).join('\n')+`\nРазом: ${s.toFixed(2)} грн`;
-  navigator.clipboard.writeText(txt).then(()=>alert('Текст замовлення скопійовано! Вставте його у '+app+' на номер 093 349 76 60.'));
+  window.open('https://' + 't.me/' + '+380933497660' + '?text=' + encodeURIComponent(txt), '_blank');
+
 }
 
 function openDesc(id){
