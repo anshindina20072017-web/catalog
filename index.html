@@ -636,7 +636,7 @@ drawCart();
 
 if (typeof items !== 'undefined') {
   items.forEach(item => {
-    if (!item.img) {
+    
       const low = item.n.toLowerCase();
       for (const [key, file] of Object.entries(AUTO_PHOTOS)) {
         if (low.includes(key)) {
@@ -644,7 +644,7 @@ if (typeof items !== 'undefined') {
           break;
         }
       }
-    }
+    
   });
   if (typeof saveState === 'function') saveState();
   if (typeof draw === 'function') draw();
