@@ -636,8 +636,13 @@ drawCart();
 ];
 
 const styleFix = document.createElement('style');
-styleFix.textContent = '.card-img-wrap { padding: 10px !important; height: 185px !important; background: #fff !important; } .card-img { width: 140px !important; height: 160px !important; object-fit: contain !important; border-radius: 6px; }';
+styleFix.textContent = `
+  .card-img-wrap { padding: 14px !important; height: 185px !important; background: #ffffff !important; display: flex; align-items: center; justify-content: center; }
+  .card-img { width: 130px !important; height: 155px !important; object-fit: contain !important; border-radius: 6px; }
+  .card-img[src*="photo_5292290038672599"] { object-fit: cover !important; object-position: center 48% !important; transform: scale(1.12); clip-path: inset(6% 12% 6% 12% round 6px); filter: contrast(1.06) brightness(1.04); }
+`;
 document.head.appendChild(styleFix);
+
 
 if (typeof items !== 'undefined') {
   items.forEach(item => {
